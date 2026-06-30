@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="summer-bg" aria-hidden="true">
+    <span class="float-item palm">🌴</span>
+    <span class="float-item sun">☀️</span>
+    <span class="float-item watermelon">🍉</span>
+    <span class="float-item shell">🐚</span>
+  </div>
+
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Pastel Summer Study</p>
+      <h1>Summer Study Planner 🌴</h1>
+      <p>오늘도 시원하게 집중하고, 배운 내용을 예쁘게 기록해요.</p>
+    </div>
+    <div class="beach-badge" aria-label="summer decoration">🏖️</div>
+  </header>
+
+  <main class="container">
+    <section class="summary-grid" aria-label="오늘의 학습 요약">
+      <article class="summary-card">
+        <span>완료한 포모도로</span>
+        <strong id="todayPomodoroCount">0회</strong>
+      </article>
+      <article class="summary-card">
+        <span>총 집중 시간</span>
+        <strong id="todayFocusMinutes">0분</strong>
+      </article>
+      <article class="summary-card">
+        <span>저장한 메모</span>
+        <strong id="noteCount">0개</strong>
+      </article>
+      <article class="summary-card">
+        <span>저장한 코드</span>
+        <strong id="codeCount">0개</strong>
+      </article>
+    </section>
+
+    <section class="dashboard">
+      <article class="card timer-card">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Focus under the Sun ☀️</p>
+            <h2>타이머 / 포모도로</h2>
+          </div>
+        </div>
+
+        <div class="mode-buttons" role="group" aria-label="타이머 모드 선택">
+          <button class="chip active" data-mode="focus">집중 25분</button>
+          <button class="chip" data-mode="shortBreak">짧은 휴식 5분</button>
+          <button class="chip" data-mode="longBreak">긴 휴식 15분</button>
+        </div>
+
+        <div class="custom-time">
+          <label for="customMinutes">사용자 지정 시간</label>
+          <div class="input-row">
+            <input id="customMinutes" type="number" min="1" max="240" placeholder="예: 40" />
+            <button id="applyCustomTime" class="secondary-btn">적용</button>
+          </div>
+        </div>
+
+        <div class="timer-display">
+          <p id="timerModeLabel">집중 시간</p>
+          <strong id="timerText">25:00</strong>
+        </div>
+
+        <div class="timer-actions">
+          <button id="startTimer" class="primary-btn">시작</button>
+          <button id="pauseTimer" class="secondary-btn">일시정지</button>
+          <button id="resetTimer" class="ghost-btn">초기화</button>
+        </div>
+
+        <p class="helper-text" id="pomodoroGuide">4번 집중하면 긴 휴식이 추천됩니다.</p>
+      </article>
+
+      <article class="card notes-card">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Beach Notes 🏖️</p>
+            <h2>학습 노트 및 메모</h2>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="노트 작성 방식 선택">
+          <button class="tab active" data-tab="markdownPanel" type="button">마크다운 메모</button>
+          <button class="tab" data-tab="codePanel" type="button">코드 작성</button>
+        </div>
+
+        <div id="markdownPanel" class="tab-panel active">
+          <label for="noteTitle">메모 제목</label>
+          <input id="noteTitle" type="text" placeholder="예: JavaScript DOM 정리" />
+
+          <label for="markdownInput">마크다운 내용</label>
+          <textarea id="markdownInput" rows="9" placeholder="# 오늘 배운 내용&#10;- DOM 조작&#10;- 이벤트 리스너&#10;**중요한 개념**"></textarea>
+
+          <div class="button-row">
+            <button id="previewMarkdown" class="secondary-btn">미리보기</button>
+            <button id="saveNote" class="primary-btn">메모 저장</button>
+          </div>
+
+          <div class="preview-box">
+            <h3>미리보기</h3>
+            <div id="markdownPreview" class="markdown-preview empty">마크다운 미리보기가 여기에 표시됩니다.</div>
+          </div>
+
+          <div class="list-header">
+            <h3>저장된 메모</h3>
+            <button id="clearNotes" class="ghost-btn small">전체 삭제</button>
+          </div>
+          <div id="noteList" class="item-list"></div>
+        </div>
+
+        <div id="codePanel" class="tab-panel">
+          <label for="codeTitle">코드 제목</label>
+          <input id="codeTitle" type="text" placeholder="예: 버튼 클릭 이벤트 예제" />
+
+          <label for="codeLanguage">언어 선택</label>
+          <select id="codeLanguage">
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Python">Python</option>
+            <option value="기타">기타</option>
+          </select>
+
+          <label for="codeInput">코드 내용</label>
+          <textarea id="codeInput" rows="10" spellcheck="false" placeholder="function hello() {&#10;  console.log('Hello Study!');&#10;}"></textarea>
+
+          <div class="button-row">
+            <button id="saveCode" class="primary-btn">코드 저장</button>
+            <button id="copyCurrentCode" class="secondary-btn">현재 코드 복사</button>
+          </div>
+
+          <div class="list-header">
+            <h3>저장된 코드</h3>
+            <button id="clearCodes" class="ghost-btn small">전체 삭제</button>
+          </div>
+          <div id="codeList" class="item-list code-list"></div>
+        </div>
+      </article>
+
+      <article class="card gallery-card full-width">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Memory Gallery 🐚</p>
+            <h2>이미지 첨부 갤러리</h2>
+          </div>
+        </div>
+
+        <div class="gallery-form">
+          <div>
+            <label for="imageTitle">이미지 제목</label>
+            <input id="imageTitle" type="text" placeholder="예: 수업 필기 사진" />
+          </div>
+          <div>
+            <label for="imageInput">이미지 파일</label>
+            <input id="imageInput" type="file" accept="image/*" />
+          </div>
+          <button id="addImage" class="primary-btn">갤러리에 추가</button>
+        </div>
+
+        <p class="helper-text">이미지는 브라우저 localStorage에 저장됩니다. 큰 이미지를 너무 많이 넣으면 저장 공간이 부족할 수 있습니다.</p>
+
+        <div class="list-header">
+          <h3>갤러리</h3>
+          <button id="clearImages" class="ghost-btn small">전체 삭제</button>
+        </div>
+        <div id="galleryList" class="gallery-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
